@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+    <title>Öne Çıkan Ekle</title>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar bg-dark border-bottom border-body navbar-expand-lg" data-bs-theme="dark">
+            <div class="container">
+                <a href="index.html" class="navbar-brand">Admin</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a href="index.html" class="nav-link">Anasayfa</a></li>
+                        <li class="nav-item"><a href="slider.html" class="nav-link active">Öne Çıkanlar</a></li>
+                        <li class="nav-item"><a href="role.html" class="nav-link">Kullanıcı Rolleri</a></li>
+                        <li class="nav-item"><a href="kullanici.html" class="nav-link">Üyeler</a></li>
+                        <li class="nav-item"><a href="siparis.html" class="nav-link">Teklif Talepleri</a></li>
+                    </ul>
+                    <ul class="navbar-nav mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Nehir Güngör</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#" class="dropdown-item">Hesabım</a></li>
+                                <li>
+                                    <a href="login.html" id="logoutLink" class="dropdown-item"
+                                        onclick="localStorage.clear()">Çıkış Yap</a>
+                                </li>
+
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a href="login.html" class="nav-link">Giriş</a></li>
+                        <li class="nav-item"><a href="register.html" class="nav-link">Hesap Oluştur</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container my-3">
+        <div class="row">
+            <div class="col-md-9">
+                <div class="card shadow ">
+                    <div class="card-header py-1 d-flex justify-content-between align-items-center">
+                        <h5 class="card-title">Öne Çıkan Ekle</h5>
+                        <a href="slider.html" class="btn btn-sm btn-primary">
+                            <i class="fa-solid fa-list"></i>
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <form>
+                            <div class="row mb-3">
+                                <label for="SliderBaslik" class="col-sm-2 col-form-label">Başlık</label>
+                                <div class="col-sm-10">
+                                    <input type="text" id="SliderBaslik" class="form-control"
+                                        placeholder="Örn: Kurumsal Firma İçin Logo Tasarımı">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <label for="SliderAciklama" class="col-sm-2 col-form-label">Açıklama</label>
+                                <div class="col-sm-10">
+                                    <textarea id="SliderAciklama" rows="3" class="form-control"></textarea>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <label for="Resim" class="col-sm-2 col-form-label">Görsel</label>
+                                <div class="col-sm-10">
+                                    <input type="file" id="Resim" class="form-control">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <label for="Index" class="col-sm-2 col-form-label">Sıra</label>
+                                <div class="col-sm-10">
+                                    <input type="number" id="Index" class="form-control" placeholder="1, 2, 3...">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <label for="Aktif" class="col-sm-2 col-form-label">Aktif</label>
+                                <div class="col-sm-10">
+                                    <input type="checkbox" id="Aktif" class="form-check-input">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <label for="Aktif" class="col-sm-2 col-form-label">Anasayfa'da Göster</label>
+                                <div class="col-sm-10">
+                                    <input type="checkbox" id="AnasayfadaGoster" class="form-check-input">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-sm-10 offset-sm-2">
+                                    <button type="submit" class="btn btn-primary">Kaydet</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

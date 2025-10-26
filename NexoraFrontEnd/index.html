@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora | Ana Sayfa</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Giriş kontrolü -->
+    <script>
+        if (!localStorage.getItem("userEmail")) {
+            window.location.href = "login.html";
+        }
+    </script>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">Nexora</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a href="index.html" class="nav-link active">Anasayfa</a></li>
+                    <li class="nav-item"><a href="slider.html" class="nav-link">Öne Çıkanlar</a></li>
+                    <li class="nav-item"><a href="siparis.html" class="nav-link">Teklif Talepleri</a></li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a id="userDisplay" class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="hesabim.html" class="dropdown-item">Hesabım</a></li>
+                            <li><a href="login.html" id="logoutLink" class="dropdown-item"
+                                    onclick="localStorage.clear()">Çıkış Yap</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main class="container py-5">
+        <h4 class="text-center mb-4 fw-bold">Öne Çıkan Freelancerlar</h4>
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-6">
+                <input type="text" id="searchInput" class="form-control"
+                    placeholder="İsim, meslek veya anahtar kelimeyle ara...">
+            </div>
+        </div>
+        <div class="row g-4 justify-content-center" id="freelancerList">
+
+            <div class="col-md-3 col-sm-6 freelancer">
+                <div class="card freelancer-card text-center p-3 shadow-sm">
+                    <img src="img/devwoman4.jpg" alt="Nehir Güngör">
+                    <h6 class="mt-2 mb-1">Nehir Güngör</h6>
+                    <p class="text-muted small mb-2">Grafik Tasarımcı</p>
+                    <div class="rating">⭐⭐⭐⭐☆ <span class="rating-text">(4.7 / 52 Yorum)</span></div>
+                    <button class="btn btn-outline-primary btn-sm mt-2" data-bs-toggle="modal"
+                        data-bs-target="#commentModal">Yorum Yap</button>
+                    <button class="btn btn-primary btn-sm mt-1" data-bs-toggle="modal"
+                        data-bs-target="#offerModal">Teklif Ver</button>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 freelancer">
+                <div class="card freelancer-card text-center p-3 shadow-sm">
+                    <img src="img/devvby.png" alt="Batuhan Yılmaz">
+                    <h6 class="mt-2 mb-1">Batuhan Yılmaz</h6>
+                    <p class="text-muted small mb-2">Web Geliştirici</p>
+                    <div class="rating">⭐⭐⭐⭐☆ <span class="rating-text">(4.6 / 30 Yorum)</span></div>
+                    <button class="btn btn-outline-primary btn-sm mt-2" data-bs-toggle="modal"
+                        data-bs-target="#commentModal">Yorum Yap</button>
+                    <button class="btn btn-primary btn-sm mt-1" data-bs-toggle="modal"
+                        data-bs-target="#offerModal">Teklif Ver</button>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 freelancer">
+                <div class="card freelancer-card text-center p-3 shadow-sm">
+                    <img src="img/devwomann6.jpeg" alt="Kumsal Demir">
+                    <h6 class="mt-2 mb-1">Kumsal Demir</h6>
+                    <p class="text-muted small mb-2">Mobil Uygulama Geliştirici</p>
+                    <div class="rating">⭐⭐⭐⭐⭐ <span class="rating-text">(4.2 / 24 Yorum)</span></div>
+                    <button class="btn btn-outline-primary btn-sm mt-2" data-bs-toggle="modal"
+                        data-bs-target="#commentModal">Yorum Yap</button>
+                    <button class="btn btn-primary btn-sm mt-1" data-bs-toggle="modal"
+                        data-bs-target="#offerModal">Teklif Ver</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal fade" id="commentModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Yorum Yap</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <textarea id="commentText" class="form-control" placeholder="Yorumunuzu gönderin..."
+                        rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Kapat</button>
+                    <button type="button" id="sendComment" class="btn btn-primary btn-sm">Gönder</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="offerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Teklif Ver</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" id="offerTitle" class="form-control mb-2" placeholder="Başlık">
+                    <input type="number" id="offerPrice" class="form-control mb-2" placeholder="Fiyat (₺)">
+                    <textarea id="offerDescription" class="form-control" placeholder="Açıklama" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Kapat</button>
+                    <button type="button" id="sendOffer" class="btn btn-success btn-sm">Gönder</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+
+        document.getElementById("userDisplay").textContent = localStorage.getItem("userEmail");
+
+        // Search
+        const searchInput = document.getElementById("searchInput");
+        const freelancers = document.querySelectorAll(".freelancer");
+
+        searchInput.addEventListener("keyup", function () {
+            const value = this.value.toLowerCase();
+            freelancers.forEach(item => {
+                const name = item.querySelector("h6").textContent.toLowerCase();
+                const job = item.querySelector("p").textContent.toLowerCase();
+                item.style.display = (name.includes(value) || job.includes(value)) ? "" : "none";
+            });
+        });
+
+        // yorum gönderme kısmı
+        document.getElementById("sendComment").addEventListener("click", () => {
+            alert("Yorum başarıyla gönderildi!");
+            document.getElementById("commentText").value = "";
+            const modal = bootstrap.Modal.getInstance(document.getElementById("commentModal"));
+            modal.hide();
+        });
+
+        // teklif gönderme kısmı
+        document.getElementById("sendOffer").addEventListener("click", () => {
+            alert("Teklif başarıyla gönderildi!");
+            document.getElementById("offerTitle").value = "";
+            document.getElementById("offerPrice").value = "";
+            document.getElementById("offerDescription").value = "";
+            const modal = bootstrap.Modal.getInstance(document.getElementById("offerModal"));
+            modal.hide();
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

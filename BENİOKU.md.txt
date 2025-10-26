@@ -1,0 +1,25 @@
+ 🌸 Nexora Project | Hazırlayan : Büşra Güngör
+
+Bu proje IT Lab / Proje Fabrikası staj programı kapsamında hazırlanmıştır.
+
+##🎬Proje Senaryosu : Bu projede amaç,işletmecilerin bir sosyal platform üzerinden birbirlerine ulaşabimesini ve teklif verebilmesini sağlamaktır.
+Kullanıcılar sisteme kayıt olur,admin onayından sonra giriş yapabilirler.Ben bu sistemi geliştirirken kullanıcı kayıt,giriş,yorum ve teklif ilemlerini temel
+olarak kodladım.Ayrıca arama çubuğu,puan sistemi ve onaylı kullanıcı yapısını da projeye ekledim.
+
+## 🚀 Proje Yapısı
+- **Back-End:** .NET Core Web API + Entity Framework Core + MSSQL  
+- **Front-End:** HTML, CSS, JS (Bootstrap 5)  
+- **Veritabanı:** Local bağlantı (`Server=localhost;Database=NexoraDB`)
+
+## 👩‍💻 Test Kullanıcısı
+**E-posta:** nehirdev@gmail.com  
+**Kullanıcı Adı : nehir.tasarim
+**Şifre:** 12345  
+
+> Bu kullanıcı onaylıdır, giriş yapabilirsiniz.Eğer kayıt olduysanız benim test hesabıma giriş yaptıktan sonra üyeler kısmına tıklayıp
+kendinizi onaylayabilirsiniz.
+
+## 🧩 Çalıştırma Adımları
+1-Visual Studio'dan API projesini başlat swagger açılacak.(NexoraBackEnd klasörü)
+2-Visual Studio Code'da Go Live tıkla proje açılacaktır.(NexoraFrontEnd klasörü)
+3-Login sayfasından test hesabı ile giriş yapıp deneyebilirsiniz.

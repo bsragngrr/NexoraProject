@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Nehir Güngör">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+    <title>Hesabım</title>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar bg-dark border-bottom border-body navbar-expand-lg" data-bs-theme="dark">
+            <div class="container">
+                <a href="index.html" class="navbar-brand fw-bold">Admin</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a href="index.html" class="nav-link">Anasayfa</a></li>
+                        <li class="nav-item"><a href="slider.html" class="nav-link">Öne Çıkanlar</a></li>
+                        <li class="nav-item"><a href="role.html" class="nav-link">Kullanıcı Rolleri</a></li>
+                        <li class="nav-item"><a href="kullanici.html" class="nav-link">Üyeler</a></li>
+                        <li class="nav-item"><a href="siparis.html" class="nav-link">Teklif Talepleri</a></li>
+                    </ul>
+
+                    <ul class="navbar-nav mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Nehir Güngör</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="hesabim.html" class="dropdown-item">Hesabım</a></li>
+                                <li>
+                                    <a href="login.html" id="logoutLink" class="dropdown-item"
+                                        onclick="localStorage.clear()">Çıkış Yap</a>
+                                </li>
+
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container my-4">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card shadow-sm">
+                    <div class="card-body text-center">
+                        <img src="img/user.png" class="img-thumbnail mb-3" alt="Kullanıcı Fotoğrafı">
+                        <input type="file" class="form-control">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-9">
+                <div class="card shadow-sm mb-3">
+                    <div class="card-header py-2">
+                        <h5 class="card-title mb-0">Kullanıcı Bilgileri</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-danger d-none" id="errorAlert">
+                            <i class="fa-solid fa-circle-exclamation"></i> Email ya da parolayı hatalı girdiniz.
+                        </div>
+                        <form id="profileForm">
+                            <div class="row mb-3">
+                                <label for="username" class="col-sm-2 col-form-label">Kullanıcı Adı</label>
+                                <div class="col-sm-10">
+                                    <input type="text" id="username" class="form-control" value="nehirdev" disabled>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <label for="adsoyad" class="col-sm-2 col-form-label">Ad Soyad</label>
+                                <div class="col-sm-10">
+                                    <input type="text" id="adsoyad" class="form-control" value="Nehir Güngör">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <label for="email" class="col-sm-2 col-form-label">Email</label>
+                                <div class="col-sm-10">
+                                    <input type="email" id="email" class="form-control" value="nehirdev@gmail.com">
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <button type="submit" class="btn btn-primary">Kaydet</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="card shadow-sm">
+                    <div class="card-header py-2">
+                        <h5 class="card-title mb-0">Parolayı Değiştir</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="passwordForm">
+                            <div class="row mb-3">
+                                <label for="password" class="col-sm-3 col-form-label">Yeni Parola</label>
+                                <div class="col-sm-9">
+                                    <input type="password" id="password" class="form-control">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <label for="password2" class="col-sm-3 col-form-label">Parola Tekrar</label>
+                                <div class="col-sm-9">
+                                    <input type="password" id="password2" class="form-control">
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <button type="submit" class="btn btn-primary">Kaydet</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById("profileForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            alert("Bilgiler başarıyla kaydedildi.");
+        });
+
+        document.getElementById("passwordForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            alert("Parola güncellendi.");
+        });
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
